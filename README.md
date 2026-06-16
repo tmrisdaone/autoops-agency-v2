@@ -7,6 +7,10 @@
 
 Autonomous micro-business agent built for the [Hermes Business Hackathon](https://form.typeform.com/to/hpEifIK4).
 
+## Architecture
+
+![AutoOps Agency Architecture](assets/autoops-architecture.png)
+
 ## What it does
 
 AutoOps Agency is a fully autonomous business loop:
