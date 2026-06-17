@@ -130,9 +130,3 @@ Pull requests welcome. For major changes, open an issue first.
 ## License
 
 MIT — feel free to fork and remix.
-
-## Links
-
-- **Repository:** https://github.com/tmrisdaone/autoops-agency-v2
-- **Hackathon form:** https://form.typeform.com/to/hpEifIK4
-- **Deadline:** EOD Tuesday, June 30
