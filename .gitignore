@@ -1,6 +1,46 @@
+# Python
 __pycache__/
 *.pyc
-.pytest_cache/
+*.pyo
+*.pyd
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Virtual envs
 .venv/
+venv/
+env/
+
+# Test / coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+coverage.xml
+.tox/
+
+# Type & lint caches
+.mypy_cache/
+.ruff_cache/
+.pyright_cache/
+
+# Editors / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Env / secrets (never commit)
 .env
-.egg-info/
+.env.*
+!.env.example
+
+# Logs / runtime
+*.log
+nohup.out

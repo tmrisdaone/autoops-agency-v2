@@ -13,6 +13,12 @@ class CheckoutSessionIn(BaseModel):
     success_url: str
     cancel_url: str
     mode: str = "payment"
+    # Free-form key/value pairs attached to the Stripe Checkout session.
+    # The webhook receiver relies on this for order correlation — in
+    # particular ``order_id`` must be set by the caller so the webhook can
+    # look up the right Order in the store. Anything we add here is sent
+    # to Stripe verbatim, so do not put secrets in it.
+    metadata: dict[str, str] = {}
 
 
 class CheckoutSessionOut(BaseModel):
@@ -31,6 +37,11 @@ class StripeClient:
         _stripe_lib.api_key = self.api_key
 
     def create_checkout_session(self, payload: CheckoutSessionIn) -> CheckoutSessionOut:
+        # Always tag the session with the source so we can tell our own
+        # sessions apart from anything else landing on the webhook. Caller
+        # metadata wins on key conflict so callers can override ``source``
+        # in tests if they ever need to.
+        merged_metadata = {"source": "autoops-agency", **payload.metadata}
         session = _stripe_lib.checkout.Session.create(
             payment_method_types=["card"],
             mode=payload.mode,
@@ -47,7 +58,7 @@ class StripeClient:
             customer_email=payload.customer_email,
             success_url=payload.success_url,
             cancel_url=payload.cancel_url,
-            metadata={"source": "autoops-agency"},
+            metadata=merged_metadata,
         )
         return CheckoutSessionOut(
             id=session.id,
